@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yuzu House | เครื่องดื่มยูซุ ขนมโฮมเมด และสาขา</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
     :root {
       --primary: #eab308;
       --primary-dark: #ca8a04;
@@ -533,6 +535,135 @@
         min-height: 320px;
       }
     }
+  
+
+    /* Yuzu House modern typography & motion layer */
+    :root {
+      --primary: #f0c52e;
+      --primary-dark: #b98508;
+      --dark: #24211d;
+      --muted: #706b63;
+      --light: #fff8dc;
+      --surface: #fffefa;
+      --border: #eee8dc;
+      --bg: #fbfaf6;
+      --shadow-soft: 0 12px 34px rgba(47, 39, 22, .07);
+      --shadow-hover: 0 22px 48px rgba(47, 39, 22, .13);
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      font-family: 'Anuphan', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      letter-spacing: .005em;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background-image: radial-gradient(ellipse at 8% 10%, rgba(240,197,46,.08), transparent 32%),
+                        radial-gradient(ellipse at 92% 48%, rgba(240,197,46,.055), transparent 28%);
+    }
+    h1, h2, h3, .brand, .price, .brand-badge {
+      font-family: 'Manrope', 'Anuphan', sans-serif;
+      letter-spacing: -.025em;
+    }
+    .slide-content h1, .section-head h2, .menu-title, .info-card h3, .branch-info h3,
+    .member-banner strong, .social-box h2 { font-family: 'Anuphan', 'Manrope', sans-serif; }
+    .nav-container { max-width: 1180px; padding-top: 16px; padding-bottom: 16px; }
+    header { background: rgba(255,254,250,.88); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); transition: box-shadow .25s ease, background .25s ease; }
+    header:has(+ .slider) { box-shadow: 0 4px 24px rgba(36,33,29,.035); }
+    .brand { font-size: 1.28rem; font-weight: 800; }
+    .brand-badge { padding: 4px 11px; }
+    .nav-links { gap: clamp(12px, 2vw, 26px); }
+    .nav-links a { position: relative; font-family: 'Anuphan', sans-serif; font-size: .96rem; transition: color .2s ease; }
+    .nav-links a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: -7px; height: 2px; background: var(--primary); border-radius: 2px; transition: right .25s ease; }
+    .nav-links a:hover::after, .nav-links a:focus-visible::after { right: 0; }
+
+    .slider { height: min(68vh, 650px); min-height: 420px; max-height: 650px; isolation: isolate; }
+    .slide { background-position: center; }
+    .slide::before { background: linear-gradient(110deg, rgba(20,18,15,.68), rgba(20,18,15,.24) 65%, rgba(20,18,15,.42)); }
+    .slide-content { animation: hero-rise .85s cubic-bezier(.2,.7,.2,1) both; }
+    .slide-content h1 { font-size: clamp(2.1rem, 5vw, 4rem); text-shadow: 0 4px 24px rgba(0,0,0,.22); }
+    .slide-content p { line-height: 1.85; }
+    .slider-btn { width: 44px; height: 44px; backdrop-filter: blur(8px); transition: background .2s ease, transform .2s ease; }
+    .slider-btn:hover { transform: translateY(-50%) scale(1.08); }
+    .dot { transition: transform .25s ease, background .25s ease, width .25s ease; }
+    .dot.active { width: 24px; border-radius: 999px; transform: none; }
+
+    .container { max-width: 1120px; padding: 42px 22px 76px; }
+    .hub-card, .menu-card, .info-card, .branch-item, .social-box {
+      border-color: rgba(225,216,199,.8);
+      box-shadow: var(--shadow-soft);
+      transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, border-color .3s ease;
+    }
+    .hub-card { border-radius: 24px; padding: clamp(20px, 3vw, 32px); }
+    .member-banner { border-radius: 18px; background: linear-gradient(115deg, #fff6ce, #fffbed); border-color: #f3df8a; padding: 19px 22px; }
+    .member-banner strong { font-size: 1.08rem; }
+    .member-banner span, .section-head p, .menu-desc, .branch-meta { line-height: 1.8; }
+    .btn { border-radius: 999px; padding: 11px 20px; transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, border-color .22s ease; }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(36,33,29,.12); }
+    .btn:active { transform: translateY(-1px) scale(.98); }
+    .btn-primary { box-shadow: 0 5px 14px rgba(202,138,4,.15); }
+    .delivery-btn { border-radius: 16px; min-height: 58px; padding: 15px 18px; transition: transform .25s ease, filter .25s ease, box-shadow .25s ease; }
+    .delivery-btn:hover { transform: translateY(-4px); filter: saturate(1.08); box-shadow: 0 12px 24px rgba(28,25,23,.14); }
+    .section { margin-top: clamp(48px, 7vw, 76px); }
+    .section-head { margin-bottom: 24px; }
+    .section-head h2, .social-box h2 { font-size: clamp(1.55rem, 3vw, 2rem); font-weight: 800; }
+    .section-head h2::after { content: ''; display: block; width: 46px; height: 4px; margin-top: 10px; border-radius: 8px; background: var(--primary); }
+    .menu-grid { gap: 22px; }
+    .menu-card { border-radius: 22px; }
+    .menu-card:hover, .info-card:hover, .branch-item:hover, .hub-card:hover, .social-box:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: #ead58d; }
+    .menu-card img { height: 220px; transition: transform .65s cubic-bezier(.2,.7,.2,1); }
+    .menu-card { overflow: hidden; }
+    .menu-card:hover img { transform: scale(1.055); }
+    .menu-body { padding: 20px; }
+    .menu-title { font-size: 1.12rem; }
+    .menu-desc { font-size: .94rem; }
+    .price { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+    .info-grid { gap: 22px; }
+    .info-card { border-radius: 20px; padding: 24px; }
+    .branch-list { gap: 13px; }
+    .branch-item { border-radius: 18px; padding: 18px 20px; }
+    .branch-item:hover { transform: translateX(4px); }
+    .branch-info h3 { font-size: 1.04rem; }
+    .social-box { border-radius: 22px; padding: clamp(24px, 4vw, 38px); }
+    footer { padding: 28px 16px; letter-spacing: .02em; }
+
+    /* Scroll reveal: content remains visible if JS/Observer is unavailable. */
+    .js-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .js-reveal.is-visible { opacity: 1; transform: none; }
+    .menu-card.js-reveal:nth-child(2), .info-card.js-reveal:nth-child(2) { transition-delay: .10s; }
+    .menu-card.js-reveal:nth-child(3) { transition-delay: .18s; }
+    .branch-item.js-reveal:nth-child(3n + 2) { transition-delay: .06s; }
+    .branch-item.js-reveal:nth-child(3n) { transition-delay: .12s; }
+    @keyframes hero-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+    a:focus-visible, button:focus-visible { outline: 3px solid rgba(202,138,4,.55); outline-offset: 3px; }
+    @media (max-width: 768px) {
+      .nav-container { padding: 13px 18px; }
+      .nav-links { top: 100%; background: rgba(255,254,250,.98); backdrop-filter: blur(14px); box-shadow: 0 16px 24px rgba(36,33,29,.08); }
+      .nav-links a::after { display: none; }
+      .slider { height: 56vh; min-height: 350px; }
+      .slide { padding: 24px 48px; }
+      .container { padding: 28px 16px 56px; }
+      .menu-card img { height: 205px; }
+      .branch-item:hover { transform: translateY(-3px); }
+    }
+    @media (max-width: 480px) {
+      body { font-size: 15.5px; }
+      .brand { font-size: 1.12rem; }
+      .slider { min-height: 370px; }
+      .slide-content h1 { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+      .slide-content p { font-size: .94rem; }
+      .member-banner { align-items: flex-start; }
+      .member-banner .btn { width: 100%; }
+      .branch-actions { width: 100%; }
+      .branch-actions .btn { flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .js-reveal { opacity: 1 !important; transform: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -898,5 +1029,42 @@
       restartTimer();
     }
   </script>
+
+  <script>
+    // Progressive enhancement: reveal elements as they enter the viewport.
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealTargets = document.querySelectorAll(
+        '.hub-card, .section-head, .menu-card, .info-card, .branch-item, .social-box'
+      );
+      if (reduceMotion || !('IntersectionObserver' in window)) return;
+      revealTargets.forEach((el) => el.classList.add('js-reveal'));
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+      revealTargets.forEach((el) => observer.observe(el));
+    })();
+
+    // Keep the mobile navigation accessible to keyboard and screen-reader users.
+    (() => {
+      const toggle = document.getElementById('menuToggle');
+      const nav = document.getElementById('navLinks');
+      if (!toggle || !nav) return;
+      toggle.setAttribute('aria-controls', 'navLinks');
+      toggle.setAttribute('aria-expanded', nav.classList.contains('open') ? 'true' : 'false');
+      toggle.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', nav.classList.contains('open') ? 'true' : 'false');
+      });
+      nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+      }));
+    })();
+  </script>
+
 </body>
 </html>
